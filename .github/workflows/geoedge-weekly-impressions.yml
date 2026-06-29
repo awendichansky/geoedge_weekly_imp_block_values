@@ -10,9 +10,7 @@ jobs:
   request-impressions-reports:
     runs-on: ubuntu-latest
     env:
-      GEOEDGE_API_USERNAME: ${{ secrets.GEOEDGE_API_USERNAME }}
-      GEOEDGE_API_PASSWORD: ${{ secrets.GEOEDGE_API_PASSWORD }}
-      GEOEDGE_POLICY_KEYS: ${{ secrets.GEOEDGE_POLICY_KEYS }}
+      GEOEDGE_ACCOUNTS: ${{ secrets.GEOEDGE_ACCOUNTS }}
       REPORT_RECIPIENT_EMAIL: ariel.wendichansky@geoedge.com
 
     steps:

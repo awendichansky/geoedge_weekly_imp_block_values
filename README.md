@@ -14,17 +14,34 @@ GitHub Actions cron is UTC, so the workflow uses:
 
 The workflow can also be run manually with `workflow_dispatch`.
 
-## Required GitHub Secrets
+## Required GitHub Secret
+
+- `GEOEDGE_ACCOUNTS`
+
+`GEOEDGE_ACCOUNTS` should be a JSON array. Each account needs `name`, `username`, `password`, and a non-empty `policy_keys` list.
+
+```json
+[
+  {
+    "name": "life360",
+    "username": "username_1",
+    "password": "password_1",
+    "policy_keys": ["policy_key_1", "policy_key_2"]
+  },
+  {
+    "name": "publisher_2",
+    "username": "username_2",
+    "password": "password_2",
+    "policy_keys": ["policy_key_3"]
+  }
+]
+```
+
+The previous single-account secrets are deprecated and no longer read:
 
 - `GEOEDGE_API_USERNAME`
 - `GEOEDGE_API_PASSWORD`
 - `GEOEDGE_POLICY_KEYS`
-
-`GEOEDGE_POLICY_KEYS` should be comma-separated:
-
-```text
-policy_key_1,policy_key_2,policy_key_3
-```
 
 ## Optional Environment Variable
 
@@ -36,8 +53,13 @@ Defaults to `ariel.wendichansky@geoedge.com`.
 
 ```bash
 python -m pip install -r requirements.txt
-GEOEDGE_API_USERNAME="..." \
-GEOEDGE_API_PASSWORD="..." \
-GEOEDGE_POLICY_KEYS="policy_key_1,policy_key_2" \
+GEOEDGE_ACCOUNTS='[
+  {
+    "name": "life360",
+    "username": "username_1",
+    "password": "password_1",
+    "policy_keys": ["policy_key_1", "policy_key_2"]
+  }
+]' \
 python geoedge_weekly_impressions.py
 ```
