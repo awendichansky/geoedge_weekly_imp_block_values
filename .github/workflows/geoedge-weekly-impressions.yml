@@ -1,0 +1,39 @@
+name: GeoEdge Weekly Impressions
+
+on:
+  schedule:
+    # Mondays at 09:00 Israel time. GitHub Actions cron is UTC.
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+jobs:
+  request-impressions-reports:
+    runs-on: ubuntu-latest
+    env:
+      GEOEDGE_API_USERNAME: ${{ secrets.GEOEDGE_API_USERNAME }}
+      GEOEDGE_API_PASSWORD: ${{ secrets.GEOEDGE_API_PASSWORD }}
+      GEOEDGE_POLICY_KEYS: ${{ secrets.GEOEDGE_POLICY_KEYS }}
+      REPORT_RECIPIENT_EMAIL: ariel.wendichansky@geoedge.com
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip -r requirements.txt
+
+      - name: Request GeoEdge impressions reports
+        run: python geoedge_weekly_impressions.py
+
+      - name: Upload automation log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: geoedge-weekly-impressions-log
+          path: geoedge_weekly_impressions.log
+          if-no-files-found: ignore
